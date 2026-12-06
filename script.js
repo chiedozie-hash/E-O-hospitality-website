@@ -1,11 +1,24 @@
+
 /* =====================================
    E&O HOSPITALITY COMPANY
    Main Website JavaScript
 ===================================== */
 
+// 1. SUPABASE CONNECTION
+
+const SUPABASE_URL = "https://wsnbsrumumccgqrvclmz.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_PA-JNyua2A75vet9NyB5Nw_lcMVxm0x";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
 document.addEventListener("DOMContentLoaded", function () {
 
-    // 1. SMOOTH NAVIGATION
+    // 2. SMOOTH NAVIGATION
 
     const navigationLinks = document.querySelectorAll(
         'a[href^="#"]'
@@ -16,7 +29,6 @@ document.addEventListener("DOMContentLoaded", function () {
         link.addEventListener("click", function (event) {
 
             const targetId = this.getAttribute("href");
-
             const targetSection = document.querySelector(targetId);
 
             if (targetSection) {
@@ -32,13 +44,13 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // 2. BOOKING FORM VALIDATION
+    // 3. BOOKING FORM AND SUPABASE DATABASE
 
     const bookingForm = document.getElementById("booking-form");
 
     if (bookingForm) {
 
-        bookingForm.addEventListener("submit", function (event) {
+        bookingForm.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
@@ -47,18 +59,71 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            alert(
-                "Thank you for choosing E&O Hospitality Company. " +
-                "Our online booking system is being prepared. " +
-                "Please contact us through WhatsApp to confirm your request."
+            const submitButton = bookingForm.querySelector(
+                'button[type="submit"]'
             );
+
+            const originalButtonText = submitButton.textContent;
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting...";
+
+            const formData = new FormData(bookingForm);
+
+            const bookingData = {
+                full_name: formData.get("full_name").trim(),
+                email: formData.get("email").trim(),
+                phone: formData.get("phone").trim(),
+                service: formData.get("service"),
+                property_type: formData.get("property_type"),
+                apartment_size: formData.get("apartment_size").trim() || null,
+                service_location: formData.get("service_location"),
+                preferred_date: formData.get("preferred_date"),
+                property_address: formData.get("property_address").trim(),
+                additional_instructions:
+                    formData.get("additional_instructions").trim() || null
+            };
+
+            try {
+
+                const { error } = await supabaseClient
+                    .from("bookings")
+                    .insert([bookingData]);
+
+                if (error) {
+                    throw error;
+                }
+
+                alert(
+                    "Thank you for choosing E&O Hospitality Company!\n\n" +
+                    "Your booking request has been submitted successfully. " +
+                    "Our team will review your request and contact you."
+                );
+
+                bookingForm.reset();
+
+            } catch (error) {
+
+                console.error("Booking submission error:", error);
+
+                alert(
+                    "Sorry, we could not submit your booking right now. " +
+                    "Please try again or contact us through WhatsApp."
+                );
+
+            } finally {
+
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+
+            }
 
         });
 
     }
 
 
-    // 3. WHATSAPP CONTACT
+    // 4. WHATSAPP CONTACT
 
     const whatsappNumber = "2349124165959";
 
@@ -75,7 +140,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // 4. PREVENT PAST DATES IN BOOKING FORM
+    // 5. PREVENT PAST DATES IN BOOKING FORM
 
     const preferredDate = document.getElementById(
         "preferred-date"
@@ -100,7 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // 5. FOOTER YEAR
+    // 6. FOOTER YEAR
 
     const copyright = document.querySelector(".copyright");
 
@@ -114,4 +179,3 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
-
