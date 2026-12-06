@@ -2,218 +2,459 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E&O Hospitality Company</title>
-  <meta name="description" content="Professional cleaning, housekeeping and property management services in Lagos, Nigeria.">
-  <style>
-    :root {
-      --green: #174D35;
-      --cream: #F3EBDD;
-      --gold: #C5A253;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="E&O Hospitality Company provides professional cleaning, housekeeping and property care services in Lagos, Nigeria.">
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <title>E&O Hospitality Company | Excellence in Every Detail</title>
 
-    body {
-      font-family: Arial, sans-serif;
-      color: #26342c;
-      background: var(--cream);
-      line-height: 1.6;
-    }
-
-    header {
-      background: var(--green);
-      color: white;
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .logo {
-      font-size: 23px;
-      font-weight: bold;
-      color: var(--gold);
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 8px;
-      font-size: 14px;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 100px 20px;
-      background: var(--green);
-      color: white;
-    }
-
-    .hero h1 {
-      font-size: clamp(34px, 6vw, 58px);
-      line-height: 1.2;
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: 0 auto 28px;
-      font-size: 18px;
-    }
-
-    .button {
-      display: inline-block;
-      background: var(--gold);
-      color: #17251c;
-      padding: 13px 25px;
-      text-decoration: none;
-      border-radius: 4px;
-      font-weight: bold;
-    }
-
-    section {
-      padding: 65px 8%;
-      text-align: center;
-    }
-
-    h2 {
-      color: var(--green);
-      font-size: 30px;
-      margin-bottom: 18px;
-    }
-
-    .services {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-      margin-top: 35px;
-    }
-
-    .service {
-      background: white;
-      padding: 28px 20px;
-      border-bottom: 3px solid var(--gold);
-      border-radius: 5px;
-    }
-
-    .service h3 {
-      color: var(--green);
-      margin-bottom: 10px;
-    }
-
-    .about {
-      background: white;
-    }
-
-    footer {
-      background: var(--green);
-      color: white;
-      text-align: center;
-      padding: 30px 15px;
-    }
-
-    footer a {
-      color: var(--gold);
-    }
-  </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">E&O HOSPITALITY</div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+    <!-- HEADER AND NAVIGATION -->
+    <header class="site-header">
+        <div class="container nav-container">
 
-  <main>
-    <section class="hero" id="home">
-      <h1>Elevating Spaces.<br>Enhancing Living.</h1>
-      <p>
-        Professional cleaning, housekeeping and property
-        management services designed to make every space exceptional.
-      </p>
-      <a class="button" href="#contact">Enquire Now</a>
-    </section>
+            <a href="#home" class="logo">
+                E&O <span>HOSPITALITY</span>
+            </a>
 
-    <section class="about" id="about">
-      <h2>Welcome to E&O Hospitality</h2>
-      <p>
-        We deliver quality cleaning, housekeeping and home
-        management services with care, professionalism and
-        attention to every detail.
-      </p>
-      <p><strong>Excellence in Every Detail.</strong></p>
-    </section>
+            <nav class="main-nav">
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#why-us">Why Choose Us</a>
+                <a href="#booking">Book a Service</a>
+                <a href="#contact">Contact</a>
+            </nav>
 
-    <section id="services">
-      <h2>Our Services</h2>
-      <p>Thoughtful care for homes, properties and business spaces.</p>
+            <a href="#booking" class="nav-button">Book Now</a>
 
-      <div class="services">
-        <div class="service">
-          <h3>Regular Cleaning</h3>
-          <p>Reliable cleaning for everyday spaces.</p>
         </div>
+    </header>
 
-        <div class="service">
-          <h3>Deep Cleaning</h3>
-          <p>Detailed cleaning for a fresher environment.</p>
+
+    <main>
+
+        <!-- HOMEPAGE HERO SECTION -->
+        <section class="hero-section" id="home">
+            <div class="container hero-content">
+
+                <p class="eyebrow">WELCOME TO E&O HOSPITALITY COMPANY</p>
+
+                <h1>Creating Cleaner Spaces. Managing Better Living.</h1>
+
+                <p class="hero-description">
+                    Professional cleaning, housekeeping and property-care
+                    solutions designed to make your spaces cleaner,
+                    more comfortable and better managed.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#booking" class="primary-button">
+                        Book a Service
+                    </a>
+
+                    <a href="#services" class="secondary-button">
+                        Explore Our Services
+                    </a>
+                </div>
+
+                <p class="hero-tagline">
+                    Elevating Spaces. Enhancing Living.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- ABOUT US -->
+        <section class="section about-section" id="about">
+            <div class="container">
+
+                <p class="eyebrow">WHO WE ARE</p>
+
+                <h2>About E&O Hospitality Company</h2>
+
+                <p>
+                    E&O Hospitality Company is a professional cleaning,
+                    housekeeping and property-care service company
+                    committed to maintaining clean, comfortable and
+                    well-managed spaces.
+                </p>
+
+                <p>
+                    We provide services for private residences, luxury
+                    apartments, short-let properties, hotels, offices
+                    and commercial establishments.
+                </p>
+
+                <p>
+                    Our approach combines professionalism, attention
+                    to detail and a commitment to excellent service.
+                    We aim to make property care easier and more
+                    convenient for our clients.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- MISSION AND VISION -->
+        <section class="section mission-section">
+            <div class="container">
+
+                <div class="content-grid">
+
+                    <div class="content-card">
+                        <h3>Our Mission</h3>
+                        <p>
+                            To provide reliable, professional and
+                            high-quality cleaning and property-care
+                            services that improve the comfort,
+                            cleanliness and management of the spaces
+                            we serve.
+                        </p>
+                    </div>
+
+                    <div class="content-card">
+                        <h3>Our Vision</h3>
+                        <p>
+                            To become a trusted hospitality and
+                            property-care service brand recognised
+                            for professionalism, consistency and
+                            excellence in every detail.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SERVICES -->
+        <section class="section services-section" id="services">
+            <div class="container">
+
+                <p class="eyebrow">WHAT WE DO</p>
+
+                <h2>Our Professional Services</h2>
+
+                <p class="section-description">
+                    Practical cleaning and property-care solutions
+                    for homes, businesses and hospitality spaces.
+                </p>
+
+                <div class="services-grid">
+
+                    <article class="service-card">
+                        <span class="service-number">01</span>
+                        <h3>Regular Cleaning</h3>
+                        <p>
+                            Routine cleaning and maintenance to keep
+                            your property fresh, neat and comfortable.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-number">02</span>
+                        <h3>Deep Cleaning</h3>
+                        <p>
+                            Detailed cleaning of living spaces,
+                            kitchens, bathrooms and other areas
+                            requiring extra attention.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-number">03</span>
+                        <h3>Post-Interior Cleaning</h3>
+                        <p>
+                            Cleaning after interior decoration,
+                            renovation and improvement projects.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-number">04</span>
+                        <h3>Housekeeping Services</h3>
+                        <p>
+                            Professional housekeeping support for
+                            residences, apartments, hotels and
+                            hospitality properties.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-number">05</span>
+                        <h3>Upholstery Cleaning</h3>
+                        <p>
+                            Careful cleaning of sofas, chairs and
+                            other upholstered furniture.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-number">06</span>
+                        <h3>Home Management</h3>
+                        <p>
+                            Property-care support to help clients
+                            maintain organised, comfortable and
+                            well-managed homes.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- WHY CHOOSE US -->
+        <section class="section why-section" id="why-us">
+            <div class="container">
+
+                <p class="eyebrow">THE E&O DIFFERENCE</p>
+
+                <h2>Why Choose E&O Hospitality?</h2>
+
+                <div class="benefits-grid">
+
+                    <div class="benefit-item">
+                        <h3>Professional Service</h3>
+                        <p>
+                            We approach every assignment with
+                            professionalism and care.
+                        </p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h3>Attention to Detail</h3>
+                        <p>
+                            We value thoroughness and quality
+                            in every aspect of our work.
+                        </p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h3>Convenient Booking</h3>
+                        <p>
+                            Clients can submit service requests
+                            through our website.
+                        </p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h3>Client-Focused Approach</h3>
+                        <p>
+                            We consider each property's needs
+                            and the client's expectations.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- BOOKING SECTION -->
+        <section class="section booking-section" id="booking">
+            <div class="container">
+
+                <p class="eyebrow">REQUEST OUR SERVICES</p>
+
+                <h2>Book a Cleaning or Property-Care Service</h2>
+
+                <p class="section-description">
+                    Tell us about your property and the service
+                    you require. Our team will review your request.
+                </p>
+
+                <form id="booking-form" class="website-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="booking-name">Full Name</label>
+                            <input type="text" id="booking-name"
+                                name="full_name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="booking-email">Email Address</label>
+                            <input type="email" id="booking-email"
+                                name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="booking-phone">Phone Number</label>
+                            <input type="tel" id="booking-phone"
+                                name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="booking-service">Service Required</label>
+                            <select id="booking-service" name="service" required>
+                                <option value="">Select a service</option>
+                                <option>Regular Cleaning</option>
+                                <option>Deep Cleaning</option>
+                                <option>Post-Interior Cleaning</option>
+                                <option>Housekeeping Services</option>
+                                <option>Upholstery Cleaning</option>
+                                <option>Home Management</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="property-type">Property Type</label>
+                            <select id="property-type"
+                                name="property_type" required>
+                                <option value="">Select property type</option>
+                                <option>Private Residence</option>
+                                <option>Luxury Apartment</option>
+                                <option>Short-let Property</option>
+                                <option>Hotel</option>
+                                <option>Office</option>
+                                <option>Commercial Property</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="apartment-size">Property Size</label>
+                            <input type="text" id="apartment-size"
+                                name="apartment_size"
+                                placeholder="e.g. 2-bedroom apartment">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service-location">Service Location</label>
+                            <select id="service-location"
+                                name="service_location" required>
+                                <option value="">Select location</option>
+                                <option>Lagos Mainland</option>
+                                <option>Lagos Island</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="preferred-date">Preferred Date</label>
+                            <input type="date" id="preferred-date"
+                                name="preferred_date" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="property-address">Property Address</label>
+                        <input type="text" id="property-address"
+                            name="property_address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="booking-instructions">
+                            Additional Instructions
+                        </label>
+                        <textarea id="booking-instructions"
+                            name="additional_instructions" rows="5"></textarea>
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        Submit Booking Request
+                    </button>
+
+                    <p class="form-note">
+                        Booking submissions will be enabled after
+                        the secure booking system is connected.
+                    </p>
+
+                </form>
+
+            </div>
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+        <section class="section contact-section" id="contact">
+            <div class="container">
+
+                <p class="eyebrow">GET IN TOUCH</p>
+
+                <h2>Let's Take Care of Your Space</h2>
+
+                <p>
+                    Have a question or need more information about
+                    our services? Contact E&O Hospitality Company.
+                </p>
+
+                <div class="contact-details">
+
+                    <p>
+                        <strong>Email:</strong>
+                        <a href="mailto:Elizabethdec8@gmail.com">
+                            Elizabethdec8@gmail.com
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        <a href="tel:+2349124165959">
+                            +234 912 416 5959
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>Instagram:</strong>
+                        <a href="https://www.instagram.com/EO_hospitality_company/">
+                            @EO_hospitality_company
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>Service Areas:</strong>
+                        Lagos Mainland and Lagos Island, Nigeria.
+                    </p>
+
+                </div>
+
+                <a class="primary-button"
+                    href="https://wa.me/2349124165959"
+                    target="_blank" rel="noopener noreferrer">
+                    Contact Us on WhatsApp
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <a href="#home" class="footer-logo">
+                E&O HOSPITALITY COMPANY
+            </a>
+
+            <p>Elevating Spaces. Enhancing Living.</p>
+
+            <p>Excellence in Every Detail.</p>
+
+            <p class="copyright">
+                &copy; 2026 E&O Hospitality Company.
+                All rights reserved.
+            </p>
+
         </div>
+    </footer>
 
-        <div class="service">
-          <h3>Housekeeping</h3>
-          <p>Professional housekeeping and property care.</p>
-        </div>
 
-        <div class="service">
-          <h3>Upholstery Cleaning</h3>
-          <p>Care for furniture and upholstered surfaces.</p>
-        </div>
-
-        <div class="service">
-          <h3>Home Management</h3>
-          <p>Support for better-managed living spaces.</p>
-        </div>
-
-        <div class="service">
-          <h3>Post-Interior Cleaning</h3>
-          <p>Cleaning after interior design and renovation work.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <h2>Contact Us</h2>
-      <p>Email: Elizabethdec8@gmail.com</p>
-      <p>Phone: +234 9124165959</p>
-      <p>Location: Lagos Mainland and Lagos Island, Nigeria</p>
-      <p>
-        <a class="button"
-           href="https://wa.me/2349124165959">
-          Chat on WhatsApp
-        </a>
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    <p>E&O Hospitality Company</p>
-    <p>Excellence in Every Detail.</p>
-    <p>© 2026 E&O Hospitality Company. All rights reserved.</p>
-  </footer>
+    <script src="script.js"></script>
 
 </body>
 </html>
