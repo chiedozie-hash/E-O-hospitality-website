@@ -1,209 +1,549 @@
+/* =====================================
+   E&O HOSPITALITY COMPANY
+   Main Website Stylesheet
+===================================== */
+
+/* 1. BRAND COLOURS AND GENERAL SETTINGS */
 
 :root {
-  --green: #174D35;
-  --cream: #F3EBDD;
-  --gold: #C5A253;
-  --dark: #26342c;
-  --white: #ffffff;
+    --green: #174D35;
+    --dark-green: #103A29;
+    --cream: #F3EBDD;
+    --gold: #C5A253;
+    --white: #FFFFFF;
+    --text: #333333;
+    --light-bg: #F9F7F2;
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--cream);
-  color: var(--dark);
-  line-height: 1.7;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.7;
 }
 
-/* HEADER */
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
-header {
-  background: var(--green);
-  color: var(--white);
-  padding: 22px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+/* 2. HEADER AND NAVIGATION */
+
+.site-header {
+    background: var(--white);
+    border-bottom: 1px solid #E9E4D9;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
 .logo {
-  color: var(--gold);
-  font-size: 24px;
-  font-weight: bold;
-  letter-spacing: 1px;
+    color: var(--green);
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
 
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+.logo span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
 }
 
-nav a {
-  color: var(--white);
-  text-decoration: none;
-  font-size: 14px;
-  transition: color 0.3s ease;
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
 }
 
-nav a:hover {
-  color: var(--gold);
+.main-nav a {
+    color: var(--dark-green);
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.3s ease;
 }
 
-/* HERO SECTION */
-
-.hero {
-  background: var(--green);
-  color: var(--white);
-  text-align: center;
-  padding: 120px 7%;
+.main-nav a:hover {
+    color: var(--gold);
 }
 
-.hero h1 {
-  font-size: clamp(36px, 6vw, 62px);
-  line-height: 1.2;
-  margin-bottom: 25px;
+.nav-button {
+    background: var(--green);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
 }
 
-.hero p {
-  max-width: 700px;
-  margin: 0 auto 30px;
-  font-size: 18px;
+/* 3. BUTTONS */
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 14px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: 0.3s ease;
 }
 
-/* BUTTONS */
-
-.button {
-  display: inline-block;
-  background: var(--gold);
-  color: var(--green);
-  padding: 14px 30px;
-  border-radius: 4px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s ease;
+.primary-button {
+    background: var(--green);
+    color: var(--white);
 }
 
-.button:hover {
-  background: var(--white);
-  transform: translateY(-2px);
+.primary-button:hover,
+.nav-button:hover {
+    background: var(--dark-green);
 }
 
-/* GENERAL SECTIONS */
-
-section {
-  padding: 75px 8%;
-  text-align: center;
+.secondary-button {
+    color: var(--green);
+    border-color: var(--green);
 }
 
-section h2 {
-  color: var(--green);
-  font-size: 32px;
-  margin-bottom: 20px;
+.secondary-button:hover {
+    background: var(--green);
+    color: var(--white);
 }
 
-section p {
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
+/* 4. HOMEPAGE HERO SECTION */
+
+.hero-section {
+    background: linear-gradient(
+        135deg,
+        var(--cream),
+        #E9E2D2
+    );
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 90px 0;
 }
 
-/* ABOUT */
-
-.about {
-  background: var(--white);
+.hero-content {
+    max-width: 1200px;
 }
 
-/* SERVICES */
-
-.services {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(220px, 1fr)
-  );
-  gap: 25px;
-  margin-top: 40px;
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
 }
 
-.service {
-  background: var(--white);
-  padding: 32px 22px;
-  border-bottom: 4px solid var(--gold);
-  border-radius: 6px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
-  transition: transform 0.3s ease;
+.hero-section h1 {
+    color: var(--green);
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.15;
+    max-width: 850px;
+    margin-bottom: 22px;
 }
 
-.service:hover {
-  transform: translateY(-6px);
+.hero-description {
+    max-width: 650px;
+    font-size: 17px;
+    color: #555555;
+    margin-bottom: 30px;
 }
 
-.service h3 {
-  color: var(--green);
-  margin-bottom: 12px;
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
 }
 
-/* CONTACT */
-
-#contact {
-  background: var(--white);
+.hero-tagline {
+    color: var(--green);
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
-#contact p {
-  margin-bottom: 12px;
+/* 5. GENERAL SECTION STYLES */
+
+.section {
+    padding: 90px 0;
 }
 
-/* FOOTER */
-
-footer {
-  background: var(--green);
-  color: var(--white);
-  text-align: center;
-  padding: 35px 15px;
+.section h2 {
+    color: var(--green);
+    font-size: clamp(29px, 4vw, 42px);
+    line-height: 1.25;
+    margin-bottom: 25px;
 }
 
-footer p {
-  margin: 5px 0;
+.section-description {
+    max-width: 700px;
+    margin-bottom: 40px;
+    color: #666666;
 }
 
-/* MOBILE RESPONSIVENESS */
+/* 6. ABOUT SECTION */
+
+.about-section {
+    background: var(--white);
+}
+
+.about-section p:not(.eyebrow) {
+    max-width: 850px;
+    margin-bottom: 18px;
+    color: #555555;
+    font-size: 16px;
+}
+
+/* 7. MISSION AND VISION */
+
+.mission-section {
+    background: var(--light-bg);
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.content-card {
+    background: var(--white);
+    padding: 35px;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.content-card h3 {
+    color: var(--green);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+/* 8. SERVICES SECTION */
+
+.services-section {
+    background: var(--white);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: var(--light-bg);
+    padding: 32px;
+    border: 1px solid #EAE5D9;
+    border-radius: 5px;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+.service-number {
+    color: var(--gold);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.service-card h3 {
+    color: var(--green);
+    font-size: 20px;
+    margin: 15px 0;
+}
+
+.service-card p {
+    color: #666666;
+    font-size: 14px;
+}
+
+/* 9. WHY CHOOSE US */
+
+.why-section {
+    background: var(--green);
+    color: var(--white);
+}
+
+.why-section h2 {
+    color: var(--white);
+}
+
+.why-section .eyebrow {
+    color: var(--gold);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.benefit-item {
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 5px;
+}
+
+.benefit-item h3 {
+    color: var(--gold);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.benefit-item p {
+    color: #E5E5E5;
+    font-size: 14px;
+}
+
+/* 10. BOOKING SECTION */
+
+.booking-section {
+    background: var(--light-bg);
+}
+
+.website-form {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 6px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    color: var(--green);
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #D8D8D8;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    background: var(--white);
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(197,162,83,0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-note {
+    font-size: 12px;
+    color: #777777;
+    margin-top: 15px;
+}
+
+/* 11. CONTACT SECTION */
+
+.contact-section {
+    background: var(--cream);
+}
+
+.contact-details {
+    margin: 30px 0;
+}
+
+.contact-details p {
+    margin-bottom: 15px;
+}
+
+.contact-details strong {
+    color: var(--green);
+}
+
+.contact-details a {
+    color: var(--green);
+}
+
+.contact-details a:hover {
+    color: var(--gold);
+    text-decoration: underline;
+}
+
+/* 12. FOOTER */
+
+.site-footer {
+    background: var(--dark-green);
+    color: var(--white);
+    text-align: center;
+    padding: 45px 0;
+}
+
+.footer-logo {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.site-footer p {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 20px;
+    margin-top: 25px;
+    color: #D9D9D9;
+    font-size: 12px !important;
+}
+
+/* 13. TABLET RESPONSIVENESS */
+
+@media (max-width: 950px) {
+
+    .nav-container {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 14. MOBILE RESPONSIVENESS */
 
 @media (max-width: 600px) {
-  header {
-    flex-direction: column;
-    text-align: center;
+
+    .container {
+        width: 92%;
+    }
+
+    .nav-container {
+        justify-content: center;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .main-nav {
+        gap: 12px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero-section {
+        min-height: 480px;
+        padding: 65px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 38px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .content-grid,
+    .services-grid,
+    .benefits-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-card,
+    .service-card {
+        padding: 25px;
+    }
+
+    .website-form {
+        padding: 22px;
+    }
+
+    .section h2 {
+        font-size: 30px;
+    }
   }
 
-  nav {
-    justify-content: center;
-    gap: 12px;
-  }
-
-  .hero {
-    padding: 85px 20px;
-  }
-
-  .hero p {
-    font-size: 16px;
-  }
-
-  section {
-    padding: 55px 20px;
-  }
-
-  section h2 {
-    font-size: 27px;
-  }
-}
