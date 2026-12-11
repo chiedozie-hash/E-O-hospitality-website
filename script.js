@@ -200,4 +200,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    // COLLAPSIBLE THREE-LINE NAVIGATION
+    const menuToggle = document.getElementById("menu-toggle");
+    const mainMenu = document.getElementById("main-menu");
+    if (menuToggle && mainMenu) {
+        menuToggle.addEventListener("click", function () {
+            const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+            menuToggle.setAttribute("aria-expanded", String(!isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+            mainMenu.classList.toggle("menu-open", !isOpen);
+        });
+        mainMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                mainMenu.classList.remove("menu-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation menu");
+            });
+        });
+        document.addEventListener("click", function (event) {
+            if (!mainMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+                mainMenu.classList.remove("menu-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation menu");
+            }
+        });
+    }
+
 });
