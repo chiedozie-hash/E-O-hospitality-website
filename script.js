@@ -94,22 +94,16 @@ document.addEventListener("DOMContentLoaded", function () {
                     throw error;
                 }
 
-                alert(
-                    "Thank you for choosing E&O Hospitality Company!\n\n" +
-                    "Your booking request has been submitted successfully. " +
-                    "Our team will review your request and contact you."
-                );
-
+                const feedback = document.getElementById("booking-message");
+                if (feedback) feedback.textContent = "Thank you. Your booking request has been submitted successfully. Our team will contact you.";
                 bookingForm.reset();
 
             } catch (error) {
 
                 console.error("Booking submission error:", error);
 
-                alert(
-                    "Sorry, we could not submit your booking right now. " +
-                    "Please try again or contact us through WhatsApp."
-                );
+                const feedback = document.getElementById("booking-message");
+                if (feedback) { feedback.textContent = "Sorry, we could not submit your booking. Please try again or contact us through WhatsApp."; feedback.classList.add("error"); }
 
             } finally {
 
@@ -122,6 +116,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+
+    // CUSTOMER COMPLAINTS
+    const complaintForm = document.getElementById("complaint-form");
+    if (complaintForm) complaintForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        if (!complaintForm.reportValidity()) return;
+        const button=complaintForm.querySelector('button[type="submit"]');
+        const feedback=document.getElementById("complaint-message");
+        button.disabled=true; button.textContent="Submitting...";
+        const d=new FormData(complaintForm); const bookingId=d.get("booking_id").trim();
+        const row={full_name:d.get("full_name").trim(),email:d.get("email").trim(),phone:d.get("phone").trim(),booking_id:bookingId||null,subject:d.get("subject").trim(),description:d.get("description").trim()};
+        try { const {error}=await supabaseClient.from("complaints").insert([row]); if(error) throw error; feedback.textContent="Your complaint has been received. Our team will review it and contact you."; feedback.classList.remove("error"); complaintForm.reset(); }
+        catch(error){console.error("Complaint submission error:",error);feedback.textContent="We could not submit your complaint. Please try again.";feedback.classList.add("error");}
+        finally{button.disabled=false;button.textContent="Submit Complaint";}
+    });
+
+    // GENERAL CONTACT MESSAGES
+    const contactForm=document.getElementById("contact-form");
+    if(contactForm) contactForm.addEventListener("submit",async function(event){
+        event.preventDefault(); if(!contactForm.reportValidity()) return;
+        const button=contactForm.querySelector('button[type="submit"]'); const feedback=document.getElementById("contact-feedback");
+        button.disabled=true;button.textContent="Sending...";const d=new FormData(contactForm);
+        const row={full_name:d.get("full_name").trim(),email:d.get("email").trim(),phone:d.get("phone").trim()||null,subject:d.get("subject").trim(),message:d.get("message").trim()};
+        try{const {error}=await supabaseClient.from("contact_messages").insert([row]);if(error)throw error;feedback.textContent="Your message has been sent successfully. Thank you.";feedback.classList.remove("error");contactForm.reset();}
+        catch(error){console.error("Contact message error:",error);feedback.textContent="We could not send your message. Please try again.";feedback.classList.add("error");}
+        finally{button.disabled=false;button.textContent="Send Message";}
+    });
 
     // 4. WHATSAPP CONTACT
 
