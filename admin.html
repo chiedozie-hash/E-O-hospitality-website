@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>E&O Hospitality | Admin Dashboard</title><link rel="stylesheet" href="admin.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">E&O <span>HOSPITALITY</span></a><span class="private">PRIVATE ADMIN AREA</span><button id="logout" class="outline hidden">Sign out</button></header>
+<main class="wrap">
+<section id="login" class="login card"><p class="eyebrow">AUTHORISED ACCESS ONLY</p><h1>Administrator Login</h1><p class="muted">Sign in with your approved administrator email and password.</p>
+<form id="login-form"><label for="email">Administrator email</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">Sign in securely</button><p id="login-note" class="note" aria-live="polite"></p></form><a href="index.html">← Return to website</a></section>
+<section id="dashboard" class="hidden">
+<div class="heading"><div><p class="eyebrow">E&O HOSPITALITY MANAGEMENT</p><h1>Customer Dashboard</h1><p class="muted">All customer submissions, organised in one place.</p></div><span id="signed-in" class="muted"></span></div>
+<div class="tiles">
+<button class="tile selected" data-view="bookings"><span>BOOKINGS</span><strong id="booking-count">—</strong><small>Service requests</small></button>
+<button class="tile" data-view="complaints"><span>COMPLAINTS</span><strong id="complaint-count">—</strong><small>Customer concerns</small></button>
+<button class="tile" data-view="messages"><span>MESSAGES</span><strong id="message-count">—</strong><small>General enquiries</small></button>
+</div>
+<div class="list-heading"><div><h2 id="section-title">Bookings</h2><p id="section-help" class="muted">All service requests received from customers.</p></div><button id="refresh" class="outline">Refresh</button></div>
+<div id="records" class="records"><div class="empty">Loading…</div></div>
+</section></main><footer>E&O Hospitality Company · Confidential administrator area</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js"></script></body></html>
