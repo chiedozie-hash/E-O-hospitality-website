@@ -126,8 +126,8 @@ document.addEventListener("DOMContentLoaded", function () {
         const button=complaintForm.querySelector('button[type="submit"]');
         const feedback=document.getElementById("complaint-message");
         button.disabled=true; button.textContent="Submitting...";
-        const d=new FormData(complaintForm); const bookingId=d.get("booking_id").trim();
-        const row={full_name:d.get("full_name").trim(),email:d.get("email").trim(),phone:d.get("phone").trim(),booking_id:bookingId||null,subject:d.get("subject").trim(),description:d.get("description").trim()};
+        const d=new FormData(complaintForm);
+        const row={full_name:d.get("full_name").trim(),email:d.get("email").trim(),phone:d.get("phone").trim(),booking_id:null,subject:d.get("subject").trim(),description:d.get("description").trim()};
         try { const {error}=await supabaseClient.from("complaints").insert([row]); if(error) throw error; feedback.textContent="Your complaint has been received. Our team will review it and contact you."; feedback.classList.remove("error"); complaintForm.reset(); }
         catch(error){console.error("Complaint submission error:",error);feedback.textContent="We could not submit your complaint. Please try again.";feedback.classList.add("error");}
         finally{button.disabled=false;button.textContent="Submit Complaint";}
